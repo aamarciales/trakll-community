@@ -1,0 +1,291 @@
+/* A shared reading width and hierarchy for every Finance route. */
+.pt-workspace {
+  width: 100%;
+  max-width: 1180px;
+  min-width: 0;
+  margin-inline: auto;
+  padding-block: 18px 24px;
+}
+.pt-settings-workspace {
+  width: 100%;
+  max-width: 1232px;
+  margin-inline: auto;
+  padding: 24px 26px;
+}
+.pt-workspace .shell-page-header,
+.pt-settings-workspace .shell-page-header {
+  padding: 0;
+  margin-bottom: 24px;
+}
+.pt-workspace .shell-page-header__actions > div {
+  flex-wrap: wrap;
+}
+.pt-workspace .shell-page-header__actions button,
+.pt-settings-workspace .shell-page-header__actions button {
+  min-height: 44px;
+}
+.pt-settings-workspace .tf-settings-layout {
+  padding: 0;
+  /* Shared mobile body rules expand ordinary pages; settings owns a scroll pane. */
+  flex: 1 1 0% !important;
+  min-height: 0 !important;
+  overflow: hidden !important;
+}
+.pt-settings-workspace .tf-settings-nav-shell {
+  flex-shrink: 0;
+}
+.pt-panel {
+  min-width: 0;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+}
+.pt-section-heading {
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.pt-workspace .pt-seg {
+  border-radius: var(--radius-btn);
+  padding: 4px;
+  background: var(--surface-2);
+}
+.pt-workspace .pt-seg button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-nav);
+  font-size: 14px;
+}
+.pt-workspace :is(button, a, summary, [role="button"]):focus-visible,
+.pt-settings-workspace :is(button, a, summary):focus-visible {
+  outline: 2px solid var(--text-muted);
+  outline-offset: 3px;
+}
+.pt-kpi {
+  padding: 20px 24px;
+  min-width: 0;
+}
+.pt-kpi-label {
+  font-size: 13px;
+  color: var(--text-muted);
+}
+.pt-money-value {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -0.035em;
+  overflow-wrap: anywhere;
+}
+.pt-money-currency {
+  margin-right: 6px;
+  font-size: 13px;
+  font-weight: 400;
+  color: var(--text-muted);
+}
+.pt-kpi-primary .pt-money-value {
+  font-size: 30px;
+}
+.pt-kpi-primary .pt-kpi-label {
+  color: var(--text);
+  font-weight: 500;
+}
+.pt-metrics {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr 1fr;
+  overflow: hidden;
+}
+.pt-metrics > .pt-kpi {
+  border: 0;
+  border-radius: 0;
+}
+.pt-metrics > .pt-kpi + .pt-kpi {
+  border-left: 1px solid var(--border);
+}
+.pt-dashboard-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  align-items: start;
+  gap: 24px;
+}
+.pt-dashboard-activity-row {
+  display: grid;
+  grid-template-columns: 54px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  min-height: 64px;
+  border-top: 1px solid var(--border);
+}
+.pt-dashboard-activity-row:first-child {
+  border-top: 0;
+}
+.pt-report-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 12px;
+}
+.pt-period > summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  list-style: none;
+  cursor: pointer;
+}
+.pt-period > summary::-webkit-details-marker {
+  display: none;
+}
+.pt-period > summary:hover {
+  background: var(--surface-2);
+}
+.pt-period[open] > summary {
+  border-bottom: 1px solid var(--border);
+}
+.pt-period[open] > summary > svg {
+  transform: rotate(90deg);
+}
+.pt-tx-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.pt-tx-filters :is(input, [data-slot="select-trigger"]) {
+  min-height: 44px;
+}
+.pt-transactions-table {
+  table-layout: fixed;
+}
+.pt-transactions-table thead {
+  background: var(--surface-2);
+}
+.pt-transactions-table th {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--text-muted);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.pt-transactions-table td {
+  padding: 12px 16px;
+  vertical-align: middle;
+}
+.pt-tx-date {
+  width: 82px;
+}
+.pt-tx-amount {
+  width: 172px;
+}
+.pt-tx-evidence {
+  width: 100px;
+}
+.pt-tx-actions {
+  width: 164px;
+}
+@media (max-width: 1100px) {
+  .pt-dashboard-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pt-dashboard-aside {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+    gap: 16px;
+  }
+  .pt-dashboard-aside > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+@media (max-width: 600px) {
+  .pt-workspace {
+    padding-top: 14px;
+  }
+  .pt-settings-workspace {
+    padding: 18px 14px;
+  }
+  .pt-workspace .shell-page-header,
+  .pt-settings-workspace .shell-page-header {
+    align-items: start;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .pt-workspace .shell-page-header .grow {
+    display: none;
+  }
+  .pt-workspace .shell-page-header__actions {
+    width: auto;
+  }
+  .pt-workspace .pt-seg button {
+    font-size: 13px;
+    padding-inline: 12px;
+  }
+  .pt-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pt-metrics > .pt-kpi-primary {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid var(--border);
+  }
+  .pt-metrics > .pt-kpi-primary + .pt-kpi {
+    border-left: 0;
+  }
+  .pt-kpi {
+    padding: 16px;
+  }
+  .pt-money-value {
+    font-size: 20px;
+  }
+  .pt-dashboard-aside {
+    display: flex;
+    flex-direction: column;
+  }
+  .pt-dashboard-aside > * {
+    width: 100%;
+  }
+  .pt-dashboard-activity-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 6px 12px;
+    padding: 12px 16px;
+  }
+  .pt-dashboard-activity-row > time {
+    grid-column: 1 / -1;
+  }
+  .pt-report-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 800px) {
+  .pt-transactions-table,
+  .pt-transactions-table tbody {
+    display: block;
+  }
+  .pt-transactions-table colgroup {
+    display: none;
+  }
+  .pt-transactions-table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .pt-transactions-table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px 12px;
+    padding: 16px;
+  }
+  .pt-transactions-table td {
+    display: block;
+    padding: 0;
+    min-width: 0;
+  }
+  .pt-transactions-table [data-cell="date"] {
+    grid-column: 1 / -1;
+  }
+  .pt-transactions-table [data-cell="evidence"] {
+    text-align: left;
+  }
+}

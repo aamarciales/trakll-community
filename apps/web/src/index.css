@@ -1,0 +1,42 @@
+@import "tailwindcss";
+@config "../tailwind.config.ts";
+@source "../src/**/*.{ts,tsx}";
+@source not "../src/features/finance/**";
+
+:root {
+  color-scheme: light;
+}
+
+.tnum,
+.fig {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+body.entity-sheet-open #app-bottom-nav,
+body.tf-modal-open #app-bottom-nav {
+  display: none;
+}
+
+@media print {
+  aside,
+  nav,
+  header,
+  .no-print {
+    display: none !important;
+  }
+  main,
+  .tf-body {
+    max-width: none !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+  body {
+    background: white !important;
+    color: black !important;
+  }
+  #invoice-print {
+    box-shadow: none !important;
+    border: none !important;
+  }
+}

@@ -1,0 +1,188 @@
+.tithe-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  align-items: start;
+  gap: 24px;
+  margin-top: 28px;
+}
+.tithe-panel {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--surface);
+  overflow: hidden;
+}
+.tithe-month + .tithe-month {
+  border-top: 1px solid var(--border);
+}
+.tithe-month > summary,
+.tithe-disclosure > summary {
+  list-style: none;
+  cursor: pointer;
+  min-height: 52px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 18px;
+}
+.tithe-month > summary::-webkit-details-marker,
+.tithe-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+.tithe-month > summary {
+  padding-right: 64px;
+  background: var(--surface-2);
+}
+.tithe-amount-heading {
+  padding-right: 64px;
+}
+.tithe-month > summary:hover {
+  background: var(--surface-3);
+}
+.tithe-month[open] > summary .tithe-chevron,
+.tithe-disclosure[open] > summary .tithe-chevron {
+  transform: rotate(90deg);
+}
+.tithe-chevron {
+  flex-shrink: 0;
+  transition: transform 120ms;
+}
+.tithe-row {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 128px 44px;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 12px;
+  min-height: 64px;
+  border-top: 1px solid var(--border);
+}
+.tithe-row.is-selected {
+  background: var(--brand-soft);
+}
+.tithe-row:first-child {
+  border-top: 0;
+}
+.tithe-payment-row {
+  display: flex;
+  align-items: center;
+  border-top: 1px solid var(--border);
+  padding: 4px 8px 4px 16px;
+}
+.tithe-payment-row:first-child {
+  border-top: 0;
+}
+.tithe-payment-open {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto 20px;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+  gap: 12px;
+  min-height: 78px;
+  padding: 10px 8px 10px 0;
+  text-align: left;
+}
+.tithe-selection {
+  position: sticky;
+  bottom: 12px;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  padding: 12px 16px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-btn);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+}
+.tithe-view-button {
+  min-height: 44px;
+  padding: 8px 14px;
+  border-radius: var(--radius-nav);
+  font-size: 14px;
+  color: var(--text-muted);
+}
+.tithe-view-button[aria-pressed="true"] {
+  background: var(--surface);
+  color: var(--text);
+  font-weight: 600;
+  box-shadow: var(--shadow-sm);
+}
+@media (max-width: 1050px) {
+  .tithe-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+  .tithe-sidebar-secondary {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .tithe-sidebar-secondary > * {
+    flex: 1;
+    min-width: 220px;
+  }
+}
+@media (max-width: 600px) {
+  .tithe-summary > div {
+    min-width: 0;
+    padding: 16px;
+  }
+  .tithe-summary > div:first-child > div {
+    flex-wrap: wrap;
+  }
+  .tithe-summary > div:first-child > p {
+    font-size: 25px;
+  }
+  .tithe-summary > div > p {
+    overflow-wrap: anywhere;
+  }
+
+  .tithe-layout {
+    margin-top: 20px;
+  }
+  .tithe-row {
+    grid-template-columns: 44px minmax(0, 1fr) 96px 44px;
+    padding: 6px;
+    gap: 2px;
+  }
+  .tithe-amount-heading {
+    padding-right: 56px;
+  }
+  .tithe-month > summary {
+    padding: 12px 56px 12px 12px;
+    gap: 8px;
+  }
+  .tithe-row .tithe-delete {
+    min-width: 44px;
+  }
+  .tithe-payment-open {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px;
+  }
+  .tithe-payment-open > svg {
+    display: none;
+  }
+  .tithe-payment-row {
+    padding-left: 12px;
+  }
+  .tithe-selection {
+    bottom: 80px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .tithe-chevron {
+    transition: none;
+  }
+}
+
+.tithe-history .tithe-month > summary {
+  padding-right: 90px;
+}
+@media (max-width: 600px) {
+  .tithe-history .tithe-month > summary {
+    padding-right: 64px;
+  }
+}

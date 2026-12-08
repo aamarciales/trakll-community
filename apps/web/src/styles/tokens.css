@@ -1,0 +1,111 @@
+/* ============================================================
+   trakll suite — DESIGN TOKENS (single source of truth)
+
+   Every raw design value (color, radius, shadow, layout metric)
+   for BOTH apps lives here and only here:
+     - Trak consumes the tf vocabulary (--ink, --card, --line…)
+       via tf.css component classes.
+     - Finance consumes the finance vocabulary (--text, --surface,
+       --border…) via Tailwind utilities; finance.css keeps only
+       name registration (@theme) and the shadcn bridge, which map
+       to these tokens without holding values.
+
+   To apply a new Figma token set: change values here, then check
+   docs/UI-GUIDELINES.md (§ Tokens) for the names each app reads.
+   ============================================================ */
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;0,800&display=swap");
+
+:root {
+  /* ---------- Primitives: surfaces ---------- */
+  --bg: #f2f2f3;
+  --bg-2: #e8e8ea;
+  --card: #ffffff;
+  --inset: #f6f6f7;
+
+  /* ---------- Primitives: ink ---------- */
+  --ink: #1b1b1d;
+  --ink-2: #6b6b70;
+  --ink-3: #a2a2a8;
+  --line: rgba(0, 0, 0, 0.07);
+  --line-2: rgba(0, 0, 0, 0.045);
+  --line-strong: rgba(0, 0, 0, 0.12);
+
+  /* ---------- Primitives: state / accent ---------- */
+  --rec: #3f9e6b;
+  --rec-soft: #e7f2ec;
+  --stop: #e0584c;
+  --stop-soft: #fbeae8;
+  --brand: #e0584c;
+  --brand-hover: #c94e43;
+  --brand-soft: #fbeae8;
+  --amber: #b5853a;
+  --amber-soft: #f4ecdd;
+  --info: #4a6e8a;
+  --info-soft: #d8e2eb;
+
+  /* ---------- Primitives: project palette (Trak) ---------- */
+  --p-aurora: #c96442;
+  --p-orbital: #3d9a70;
+  --p-cobalto: #b07f2a;
+  --p-faro: #8b6dd0;
+
+  /* ---------- Layout / radii / shadows ---------- */
+  --sidebar-width: 218px;
+  --radius-card: 22px;
+  --radius-nav: 11px;
+  --radius-btn: 13px;
+  --radius-pill: 999px;
+  --radius-client: 9px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-nav: 0 8px 40px rgba(0, 0, 0, 0.12);
+  --shadow-sheet: 0 16px 48px rgba(0, 0, 0, 0.18);
+  --tf-shadow-sm: var(--shadow-sm);
+
+  /* ---------- Finance vocabulary (aliases of the primitives) ---------- */
+  --surface: var(--card);
+  --surface-2: var(--inset);
+  --surface-3: var(--bg-2);
+  --text: var(--ink);
+  --text-muted: var(--ink-2);
+  --text-faint: var(--ink-3);
+  --border: var(--line);
+  --border-strong: var(--line-strong);
+  --warm: var(--amber);
+  --warm-soft: var(--amber-soft);
+  --danger-strong: var(--stop);
+  --danger-soft: var(--stop-soft);
+  --gold: var(--amber);
+  --gold-soft: var(--amber-soft);
+
+  /* Primary CTA — used by onboarding and settings outside Finance shell */
+  --accent: var(--ink);
+  --accent-soft: var(--inset);
+  --accent-foreground: #ffffff;
+
+  /* ---------- Legacy aliases (Foco-era class names still in use) ---------- */
+  --lg-bg: var(--bg);
+  --lg-bg-2: var(--bg-2);
+  --lg-inset: var(--inset);
+  --lg-card: var(--card);
+  --lg-ink: var(--ink);
+  --lg-ink-2: var(--ink-2);
+  --lg-ink-3: var(--ink-3);
+  --lg-line: var(--line);
+  --lg-rec: var(--rec);
+  --lg-rec-soft: var(--rec-soft);
+  --lg-stop: var(--stop);
+  --tf-amber: var(--amber);
+  --tf-amber-soft: var(--amber-soft);
+}
+
+/* ============================================================
+   Dark theme — NOT IMPLEMENTED YET (known gap).
+   Finance ships a `.dark` Tailwind variant; Trak has no dark
+   styles. When the new Figma token set lands, define the dark
+   palette here so both apps inherit it:
+
+   .dark {
+     --bg: …; --card: …; --ink: …;  (etc. — primitives only;
+     the alias blocks above propagate automatically)
+   }
+   ============================================================ */

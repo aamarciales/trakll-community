@@ -1,0 +1,14 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "types": ["vite/client"],
+    "noEmit": true,
+    "paths": {
+      "@finance/*": ["./src/features/finance/*"]
+    }
+  },
+  "include": ["src"],
+  "exclude": ["src/features/finance/lib/tithe.test.ts"]
+}

@@ -1,0 +1,5 @@
+{
+  "build": {
+    "frontendDist": "https://app.trakll.example?native=android"
+  }
+}

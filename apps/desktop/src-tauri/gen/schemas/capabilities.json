@@ -1,0 +1,28 @@
+{
+  "default": {
+    "identifier": "default",
+    "description": "Default desktop permissions",
+    "windows": [
+      "main"
+    ],
+    "remote": {
+      "urls": [
+        "https://app.trakll.example/**"
+      ]
+    },
+    "permissions": [
+      "core:default",
+      "core:window:allow-start-dragging",
+      "deep-link:default",
+      "opener:allow-default-urls",
+      {
+        "identifier": "opener:allow-open-url",
+        "allow": [
+          {
+            "url": "https://app.trakll.example/**"
+          }
+        ]
+      }
+    ]
+  }
+}

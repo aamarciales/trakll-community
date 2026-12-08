@@ -1,0 +1,1 @@
+CREATE UNIQUE INDEX `invoices_owner_number_uniq` ON `invoices` (`owner_user_id`,`number`);

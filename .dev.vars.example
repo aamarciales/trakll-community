@@ -1,0 +1,7 @@
+# apps/api runtime secrets for local dev (copy to apps/api/.dev.vars, never commit the real one)
+CLERK_SECRET_KEY=
+# Optional: PEM public key for networkless JWT verification in the Worker
+CLERK_JWT_KEY=
+
+# Skip Clerk in local dev — pair with VITE_DEV_AUTH_BYPASS=true in apps/web/.env.local
+# DEV_AUTH_BYPASS=true

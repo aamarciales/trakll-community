@@ -1,0 +1,57 @@
+{
+  "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
+  "productName": "trakll",
+  "version": "0.1.0",
+  "identifier": "dev.trakll.community",
+  "build": {
+    "beforeDevCommand": "pnpm --dir ../web dev -- --host 127.0.0.1",
+    "devUrl": "http://127.0.0.1:5173",
+    "beforeBuildCommand": "",
+    "frontendDist": "https://app.trakll.example?desktop=1"
+  },
+  "app": {
+    "windows": [
+      {
+        "title": "trakll",
+        "label": "main",
+        "width": 1180,
+        "height": 820,
+        "minWidth": 960,
+        "minHeight": 700,
+        "center": true,
+        "resizable": true,
+        "fullscreen": false,
+        "titleBarStyle": "Overlay",
+        "hiddenTitle": true,
+        "trafficLightPosition": {
+          "x": 22,
+          "y": 26
+        }
+      }
+    ],
+    "security": {
+      "csp": null
+    },
+    "withGlobalTauri": true
+  },
+  "bundle": {
+    "active": true,
+    "targets": ["app"],
+    "macOS": {
+      "minimumSystemVersion": "12.0"
+    }
+  },
+  "plugins": {
+    "deep-link": {
+      "mobile": [
+        {
+          "scheme": ["trakll"],
+          "host": "auth"
+        }
+      ],
+      "desktop": {
+        "schemes": ["trakll"]
+      }
+    }
+  }
+}

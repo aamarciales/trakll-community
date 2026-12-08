@@ -1,0 +1,1 @@
+ALTER TABLE `finance_transactions` ADD `account_amount` real;

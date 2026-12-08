@@ -1,0 +1,1724 @@
+/* ============================================================
+   Timeflow — sistema de diseño (basado en B1 · Foco + bento)
+   Tipografía Hanken Grotesk · superficies gris cálido casi mono
+   Tokens (colores, radios, sombras) viven en tokens.css.
+   ============================================================ */
+@import "./tokens.css";
+
+/* Hidden scrollbars — scrolling still works via trackpad / touch */
+*,
+*::before,
+*::after {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+*::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+.scroll-hidden {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.scroll-hidden::-webkit-scrollbar {
+  display: none;
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+}
+
+body {
+  font-family: "Hanken Grotesk", system-ui, sans-serif;
+  letter-spacing: -0.012em;
+  color: var(--ink);
+  background: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+.fig {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+  white-space: nowrap;
+}
+
+/* ---------- App shell — full viewport (design HTML uses 1320×860 mockup only) ---------- */
+.tf-stage {
+  min-height: 100dvh;
+  width: 100%;
+  display: flex;
+}
+.tf-frame {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  height: 100dvh;
+  background: var(--bg);
+  border-radius: 0;
+  overflow: hidden;
+  display: flex;
+  border: none;
+  box-shadow: none;
+}
+.grow {
+  flex: 1;
+}
+.tf-dimmed {
+  opacity: 0.5;
+  pointer-events: none;
+}
+.tf-main {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.tf-body {
+  flex: 1;
+  overflow: hidden;
+  padding: 6px 26px 24px;
+}
+
+/* ---------- Cards / insets ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+.inset {
+  background: var(--inset);
+  border-radius: 16px;
+}
+
+.eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  white-space: nowrap;
+}
+
+/* ---------- Pills / buttons ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.kbd {
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ink-2);
+  background: var(--inset);
+  padding: 1px 6px;
+  border-radius: 6px;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 42px;
+  padding: 0 18px;
+  border-radius: 13px;
+  font-weight: 600;
+  font-size: 14px;
+  white-space: nowrap;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-family: inherit;
+  color: var(--ink-2);
+  background: transparent;
+}
+.btn-dark {
+  background: var(--ink) !important;
+  color: #fff !important;
+}
+.btn-light {
+  background: var(--card);
+  color: var(--ink);
+  border-color: var(--line);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+.btn-ghost {
+  background: transparent;
+  color: var(--ink-2);
+}
+.btn-stop {
+  background: var(--stop) !important;
+  color: #fff !important;
+  /* drop-shadow follows border-radius; avoid box-shadow + parent filter (looks square) */
+  box-shadow: none !important;
+  filter: drop-shadow(0 6px 14px rgba(224, 88, 76, 0.3));
+}
+.btn-sm {
+  height: 34px;
+  padding: 0 13px;
+  font-size: 13px;
+  border-radius: 11px;
+}
+
+/* ---------- Glass timer ---------- */
+.tf-timer-wrap {
+  position: relative;
+  overflow: visible;
+}
+.glass {
+  background: rgba(255, 255, 255, 0.5);
+  backdrop-filter: blur(30px) saturate(195%);
+  -webkit-backdrop-filter: blur(30px) saturate(195%);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+/* Soft drop shadow on the card itself. Ancestors are overflow:visible so it isn't clipped.
+   box-shadow (not filter) keeps child button shadows intact. */
+.tf-timer-card {
+  position: relative;
+  z-index: 1;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.6),
+    0 16px 40px -12px rgba(0, 0, 0, 0.16);
+}
+.tf-body.tf-foco-body {
+  overflow: visible;
+  padding-bottom: 1rem;
+}
+@media (min-width: 1024px) {
+  /* main uses overflow:hidden on desktop — timer hero needs room for its shadow */
+  .tf-main > main:has(.tf-page-hero) {
+    overflow: visible;
+  }
+}
+
+/* ---------- glyph (swatch de proyecto) ---------- */
+.glyph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-weight: 700;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* ---------- interacciones ---------- */
+.hover {
+  transition:
+    transform 0.12s ease,
+    background 0.12s ease,
+    box-shadow 0.12s ease,
+    filter 0.12s ease;
+  cursor: pointer;
+}
+.hover:hover:not(.btn-dark):not(.btn-stop) {
+  background: var(--inset);
+}
+.btn-dark.hover:hover,
+.btn-dark:hover {
+  background: var(--ink) !important;
+  color: #fff !important;
+  filter: brightness(1.08);
+}
+.btn-stop.hover:hover,
+.btn-stop:hover {
+  background: var(--stop) !important;
+  color: #fff !important;
+  filter: drop-shadow(0 8px 18px rgba(224, 88, 76, 0.36)) brightness(1.05);
+}
+.lift:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(0, 0, 0, 0.1);
+}
+.tf-timer-wrap .lift:hover {
+  transform: translateY(-2px);
+  box-shadow: none;
+}
+.tf-timer-wrap .btn-stop.lift:hover {
+  box-shadow: none !important;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ---------- SIDEBAR (desktop only — base display must not override Tailwind hidden) ---------- */
+.tf-side {
+  width: 218px;
+  flex-shrink: 0;
+  padding: 22px 14px 16px;
+  display: none;
+  flex-direction: column;
+  height: 100%;
+  border-right: 1px solid var(--line);
+  background: var(--bg);
+}
+@media (min-width: 1024px) {
+  .tf-side {
+    display: flex;
+  }
+  .is-desktop-app .tf-side {
+    padding-top: 56px;
+  }
+  .is-desktop-app .desktop-drag-strip {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 52px;
+    z-index: 9999;
+    -webkit-app-region: drag;
+    app-region: drag;
+    cursor: default;
+    /* Let clicks reach toolbar controls underneath; window drag is handled by the
+       document-level mousedown listener in DesktopWindowChrome (which excludes
+       buttons/inputs). Without this the strip swallows clicks in the top 52px. */
+    pointer-events: none;
+  }
+}
+/* Native Android shell: lock document scroll; only <main> scrolls when content overflows. */
+.is-android-app {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.is-android-app body {
+  height: 100dvh;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+.is-android-app .tf-stage {
+  box-sizing: border-box;
+  height: 100dvh;
+  min-height: 100dvh;
+  max-height: 100dvh;
+  /* Tauri WebView often reports 0 safe-area; reserve status-bar height. */
+  padding-top: max(32px, env(safe-area-inset-top, 0px));
+  padding-left: max(0px, env(safe-area-inset-left, 0px));
+  padding-right: max(0px, env(safe-area-inset-right, 0px));
+  overflow: hidden;
+}
+.is-android-app .tf-frame {
+  height: 100%;
+  min-height: 0;
+  max-height: 100%;
+}
+.is-android-app .tf-main {
+  min-height: 0;
+  overflow: hidden;
+}
+.is-android-app .tf-mobile-nav-float {
+  bottom: calc(12px + env(safe-area-inset-bottom));
+}
+
+/* Tauri Mac + Android — height chain; scroll target depends on breakpoint. */
+.is-desktop-app .tf-main,
+.is-android-app .tf-main,
+.is-desktop-app .pt-main,
+.is-android-app .pt-main {
+  flex: 1 1 auto;
+  min-height: 0;
+  max-height: 100%;
+}
+.is-desktop-app .tf-stage,
+.is-android-app .tf-stage,
+.is-desktop-app .pt-stage,
+.is-android-app .pt-stage {
+  height: 100dvh;
+  max-height: 100dvh;
+  overflow: hidden;
+}
+
+/* Native + mobile (< lg): scroll the main column (bottom nav layout). */
+@media (max-width: 1023px) {
+  .is-desktop-app .tf-main > main,
+  .is-android-app .tf-main > main,
+  .is-desktop-app .pt-main > main,
+  .is-android-app .pt-main > main {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 100%;
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+  .is-desktop-app .tf-main > main > *,
+  .is-android-app .tf-main > main > *,
+  .is-desktop-app .pt-main > main > *,
+  .is-android-app .pt-main > main > * {
+    flex: none !important;
+    min-height: auto !important;
+  }
+  .is-desktop-app .tf-body,
+  .is-android-app .tf-body,
+  .is-desktop-app .pt-body,
+  .is-android-app .pt-body {
+    overflow: visible !important;
+    flex: none !important;
+    min-height: auto !important;
+  }
+}
+
+/* Native + desktop sidebar (≥ lg): scroll inside body panel (matches web layout). */
+@media (min-width: 1024px) {
+  .is-desktop-app .tf-main > main,
+  .is-android-app .tf-main > main,
+  .is-desktop-app .pt-main > main,
+  .is-android-app .pt-main > main {
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 100%;
+    overflow: hidden !important;
+  }
+  .is-desktop-app .tf-main > main > *,
+  .is-android-app .tf-main > main > *,
+  .is-desktop-app .pt-main > main > *,
+  .is-android-app .pt-main > main > * {
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+  }
+  .is-desktop-app .tf-body.scroll,
+  .is-android-app .tf-body.scroll,
+  .is-desktop-app .pt-body.scroll,
+  .is-android-app .pt-body.scroll {
+    overflow-x: hidden !important;
+    overflow-y: auto !important;
+    flex: 1 1 auto !important;
+    min-height: 0 !important;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+    touch-action: pan-y;
+  }
+}
+.tf-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 8px;
+  margin-bottom: 22px;
+}
+.tf-brand .mark {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: var(--brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.tf-brand .name {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.tf-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.tf-nav a {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  height: 40px;
+  padding: 0 12px;
+  border-radius: 11px;
+  color: var(--ink-2);
+  font-weight: 500;
+  font-size: 14px;
+  border: 1px solid transparent;
+  transition: background 0.12s ease;
+}
+.tf-nav a:hover {
+  background: var(--inset);
+}
+.tf-nav a.on {
+  background: #fff;
+  border-color: var(--line);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  color: var(--ink);
+  font-weight: 700;
+}
+.tf-nav a .ic {
+  color: var(--ink-3);
+}
+.tf-nav a.on .ic {
+  color: var(--ink);
+}
+
+.tf-newproj {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 40px;
+  margin-top: 12px;
+  border-radius: 11px;
+  border: 1px dashed var(--ink-3);
+  color: var(--ink-2);
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.tf-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 16px 8px;
+}
+
+.tf-clients .eyebrow {
+  font-size: 10px;
+  padding: 0 8px 8px;
+  display: block;
+}
+.tf-clients a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 9px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+.tf-clients a:hover {
+  background: var(--inset);
+}
+.tf-clients .dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.tf-spacer {
+  flex: 1;
+}
+.tf-profile {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px;
+  border-radius: 11px;
+}
+.tf-profile:hover {
+  background: var(--inset);
+}
+.tf-profile img {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.tf-profile .nm {
+  font-size: 13px;
+  font-weight: 700;
+}
+.tf-profile .em {
+  font-size: 11px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ---------- TOPBAR ---------- */
+.tf-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+  padding: 22px 26px 14px;
+}
+.tf-top .titles h1 {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  margin: 0;
+}
+.tf-top .titles .sub {
+  font-size: 13px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+.tf-top .grow {
+  flex: 1;
+  min-width: 12px;
+}
+.tf-top-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+/* ---------- badges / status ---------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.badge .d {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+.badge-rec {
+  color: var(--rec);
+  background: var(--rec-soft);
+}
+.badge-amber {
+  color: var(--amber);
+  background: var(--amber-soft);
+}
+.badge-stop {
+  color: var(--stop);
+  background: var(--stop-soft);
+}
+.badge-mute {
+  color: var(--ink-3);
+  background: var(--inset);
+}
+
+.status {
+  font-size: 10.5px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+.s-rec {
+  color: var(--rec);
+}
+.s-amber {
+  color: var(--amber);
+}
+.s-stop {
+  color: var(--stop);
+}
+.s-mute {
+  color: var(--ink-3);
+}
+
+/* ---------- tables ---------- */
+.tf-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.tf-table th {
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-3);
+  text-align: left;
+  padding: 0 14px 12px;
+  white-space: nowrap;
+}
+.tf-table td {
+  padding: 13px 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  vertical-align: middle;
+}
+.tf-table tbody tr {
+  transition: background 0.12s ease;
+}
+.tf-table .num {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum";
+}
+
+/* Clickable rows: rounded hover (card-inset), not a flat rectangle */
+.tf-table.tf-table-interactive {
+  border-collapse: separate;
+  border-spacing: 0 2px;
+}
+.tf-table.tf-table-interactive tbody td {
+  border-top: none;
+  background: transparent;
+  transition: background 0.12s ease;
+}
+.tf-table.tf-table-interactive tbody tr {
+  cursor: pointer;
+}
+.tf-table.tf-table-interactive tbody tr:hover td {
+  background: var(--inset);
+}
+.tf-table.tf-table-interactive tbody tr:hover td:first-child {
+  border-radius: 12px 0 0 12px;
+}
+.tf-table.tf-table-interactive tbody tr:hover td:last-child {
+  border-radius: 0 12px 12px 0;
+}
+
+.tf-table.tf-table-interactive tbody tr[data-selected] td {
+  background: var(--inset);
+}
+
+.tf-checkbox {
+  width: 16px;
+  height: 16px;
+  margin: 0;
+  accent-color: var(--ink);
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+/* Invoice document table — flush edges, no row hover */
+.tf-table.tf-table-doc th:first-child,
+.tf-table.tf-table-doc td:first-child {
+  padding-left: 0;
+}
+.tf-table.tf-table-doc th:last-child,
+.tf-table.tf-table-doc td:last-child {
+  padding-right: 0;
+}
+.tf-table.tf-table-doc tbody tr:hover td {
+  background: transparent;
+}
+
+/* ---------- form fields ---------- */
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+.field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.input {
+  height: 44px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 0 14px;
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--ink);
+  width: 100%;
+  white-space: nowrap;
+}
+select.input {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23a2a2a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
+  background-size: 16px 16px;
+}
+textarea.input {
+  white-space: pre-wrap;
+}
+.input:focus {
+  outline: none;
+  border-color: var(--ink-3);
+  box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.04);
+}
+textarea.input {
+  height: auto;
+  padding: 12px 14px;
+  resize: vertical;
+}
+.input-affix {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.input-affix .affix {
+  position: absolute;
+  right: 14px;
+  font-size: 13px;
+  color: var(--ink-3);
+  font-weight: 600;
+}
+
+/* segmented control */
+.seg {
+  display: inline-flex;
+  background: var(--inset);
+  border-radius: 12px;
+  padding: 3px;
+  gap: 2px;
+}
+.seg button {
+  border: none;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  padding: 7px 14px;
+  border-radius: 9px;
+  cursor: pointer;
+}
+.seg button.on {
+  background: #fff;
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+}
+
+/* ---------- modal ---------- */
+.tf-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(20, 20, 22, 0.34);
+  backdrop-filter: blur(3px);
+  -webkit-backdrop-filter: blur(3px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 40;
+}
+.tf-modal {
+  width: 520px;
+  max-width: calc(100% - 60px);
+  background: var(--card);
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+}
+.tf-modal-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 22px 24px 0;
+}
+.tf-modal-head h2 {
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  margin: 0;
+  white-space: nowrap;
+}
+.tf-top .titles .sub {
+  white-space: nowrap;
+}
+.tf-modal-body {
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.tf-modal-foot {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 24px 22px;
+}
+.tf-x {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--card);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+.tf-x[hidden],
+.tf-x.hidden {
+  display: none !important;
+}
+
+/* progress / rings */
+.bar-track {
+  height: 7px;
+  border-radius: 999px;
+  background: #e6e6e8;
+  overflow: hidden;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--ink);
+}
+
+/* scroll regions inside frame */
+.scroll {
+  overflow: auto;
+}
+.scroll::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+.scroll::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+.scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ---------- Settings (§8.10) ---------- */
+.tf-settings-layout {
+  display: flex;
+  gap: 18px;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+.tf-settings-nav {
+  width: 184px;
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 2px;
+  position: sticky;
+  top: 0;
+  align-self: flex-start;
+}
+.tf-settings-nav button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  height: 38px;
+  padding: 0 12px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink-2);
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+}
+.tf-settings-nav button:focus {
+  outline: none;
+}
+.tf-settings-nav button:focus-visible {
+  outline: 2px solid var(--ink-3);
+  outline-offset: 2px;
+}
+.tf-settings-nav button.on {
+  background: #fff;
+  border-color: var(--line);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+.tf-settings-scroll {
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  overflow-y: auto;
+  /* Room so the last card shadow is not clipped by the scrollport. */
+  padding-bottom: 4px;
+}
+.tf-settings-content {
+  flex: 1;
+  max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+  padding-bottom: 28px;
+}
+.tf-settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  scroll-margin-top: 12px;
+}
+#settings-profile,
+#settings-business,
+#settings-billing,
+#settings-notifications,
+#settings-account,
+#settings-finance-account {
+  scroll-margin-top: 12px;
+}
+.pref-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.pref-row:last-child {
+  border-bottom: none;
+}
+.avatar-lg {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+  background: var(--inset);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--ink-2);
+}
+
+/* ---------- Wizard stepper (§8.11) ---------- */
+.stepdot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--ink-3);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.stepdot .n {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--inset);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-3);
+}
+.stepdot.on {
+  color: var(--ink);
+}
+.stepdot.on .n {
+  background: var(--ink);
+  color: #fff;
+}
+.stepdot.done .n {
+  background: var(--rec);
+  color: #fff;
+}
+
+.swatch {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  cursor: pointer;
+  border: 3px solid transparent;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.swatch.sel {
+  border-color: rgba(0, 0, 0, 0.18);
+}
+.color-picker-custom {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1.5px dashed var(--ink-3);
+  box-shadow: none;
+}
+.color-picker-custom.sel {
+  border-style: solid;
+  border-color: rgba(0, 0, 0, 0.18);
+}
+.color-picker-popover {
+  position: fixed;
+  z-index: 60;
+  width: 248px;
+  padding: 14px;
+  border-radius: 16px;
+  border: 1px solid var(--line);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.16);
+}
+.color-picker-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.color-picker-sv {
+  position: relative;
+  height: 148px;
+  border-radius: 12px;
+  overflow: hidden;
+  cursor: crosshair;
+  touch-action: none;
+}
+.color-picker-sv-white {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to right, #fff, transparent);
+}
+.color-picker-sv-black {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #000, transparent);
+}
+.color-picker-sv-thumb {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2.5px solid #fff;
+  box-shadow:
+    0 0 0 1px rgba(0, 0, 0, 0.22),
+    0 2px 6px rgba(0, 0, 0, 0.18);
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+.color-picker-hue {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 12px;
+  border-radius: 999px;
+  border: none;
+  cursor: pointer;
+  background: linear-gradient(
+    to right,
+    #f00 0%,
+    #ff0 17%,
+    #0f0 33%,
+    #0ff 50%,
+    #00f 67%,
+    #f0f 83%,
+    #f00 100%
+  );
+}
+.color-picker-hue::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid rgba(0, 0, 0, 0.12);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+.color-picker-hue::-moz-range-thumb {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid rgba(0, 0, 0, 0.12);
+  background: #fff;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+.color-picker-hex-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.color-picker-preview {
+  width: 32px;
+  height: 32px;
+  border-radius: 9px;
+  flex-shrink: 0;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+}
+.color-picker-hex-field {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: var(--inset);
+}
+
+.pickrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: var(--inset);
+  border: 1.5px solid transparent;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+}
+.pickrow.on,
+.pickrow.sel {
+  border-color: var(--ink);
+  background: #fff;
+}
+.pickrow-dashed {
+  justify-content: center;
+  border: 1px dashed var(--ink-3);
+  background: transparent;
+  color: var(--ink-2);
+  font-weight: 600;
+  font-size: 13px;
+}
+
+.duration-inset {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: 16px;
+  background: var(--inset);
+}
+
+/* ---------- Mobile (< lg) ---------- */
+@media (max-width: 1023px) {
+  .tf-main {
+    overflow-x: hidden;
+  }
+  .tf-main > main {
+    display: block;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    -webkit-overflow-scrolling: touch;
+  }
+  .is-android-app .tf-main > main {
+    flex: 1 1 auto;
+    min-height: 0;
+    max-height: 100%;
+    overscroll-behavior: none;
+  }
+  .tf-main > main > * {
+    flex: none !important;
+    min-height: auto !important;
+  }
+  .tf-body {
+    padding: 4px 14px 12px;
+    overflow: visible !important;
+    flex: none !important;
+    min-height: auto !important;
+  }
+  .tf-body.scroll {
+    overflow: visible !important;
+  }
+  .tf-top {
+    padding: 12px 14px 10px;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 10px;
+  }
+  .tf-top .titles {
+    min-width: 0;
+    flex: 1 1 auto;
+  }
+  .tf-top .titles h1 {
+    font-size: 20px;
+    letter-spacing: -0.03em;
+  }
+  .tf-top .titles .sub {
+    white-space: normal;
+    font-size: 12px;
+    line-height: 1.35;
+  }
+  .tf-top-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    width: 100%;
+    flex: 1 1 100%;
+  }
+  .tf-top-actions .btn-dark,
+  .tf-top-actions .btn-light {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .seg-scroll {
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+  .seg-scroll::-webkit-scrollbar {
+    display: none;
+  }
+  .seg {
+    flex-shrink: 0;
+  }
+  .seg button {
+    padding: 7px 11px;
+    font-size: 12px;
+  }
+  .pill .kbd {
+    display: none;
+  }
+  .tf-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    margin: 0 -4px;
+    padding: 0 4px;
+  }
+  .tf-table:not(.tf-table-doc):not(.tf-table-compact) {
+    min-width: 520px;
+  }
+  .glass {
+    padding-left: 18px !important;
+    padding-right: 18px !important;
+  }
+  .tf-timer-card {
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.6),
+      0 10px 26px -10px rgba(0, 0, 0, 0.12) !important;
+  }
+  .tf-foco-body,
+  .tf-log-body {
+    padding-bottom: 0.5rem;
+  }
+  .tf-bento-daily {
+    flex-direction: column;
+  }
+  .tf-client-stats {
+    min-width: 0;
+  }
+  .tf-table.tf-table-doc {
+    table-layout: fixed;
+    width: 100%;
+  }
+  .tf-table.tf-table-doc th:first-child,
+  .tf-table.tf-table-doc td:first-child {
+    width: 46%;
+    white-space: normal;
+    word-break: break-word;
+  }
+  .tf-table.tf-table-doc th.num,
+  .tf-table.tf-table-doc td.num {
+    width: 18%;
+    font-size: 11px;
+    padding-left: 3px !important;
+    padding-right: 3px !important;
+    white-space: nowrap;
+  }
+  .tf-table.tf-table-doc th.num {
+    font-size: 8.5px;
+    letter-spacing: 0.03em;
+    padding-bottom: 8px;
+  }
+  .tf-timer-clock {
+    font-size: clamp(2.25rem, 14vw, 3.75rem) !important;
+  }
+  .tf-bento-row:not(.tf-bento-daily) {
+    flex-direction: column;
+  }
+  .tf-top-actions .btn-light,
+  .tf-top-actions .btn-dark {
+    flex: 1 1 45%;
+  }
+  .tf-settings-layout {
+    flex-direction: column;
+    gap: 0;
+  }
+  .tf-settings-nav-shell {
+    position: sticky;
+    top: 0;
+    z-index: 35;
+    margin: 0 -2px 10px;
+    padding: 4px 0 8px;
+    background: linear-gradient(to bottom, var(--bg) 70%, transparent);
+  }
+  .tf-settings-nav-shell .tf-settings-nav {
+    width: 100%;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .tf-settings-nav-shell .tf-settings-nav::-webkit-scrollbar {
+    display: none;
+  }
+  .tf-settings-nav-shell .tf-settings-nav button {
+    position: relative;
+    z-index: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    white-space: nowrap;
+    flex-shrink: 0;
+    width: auto;
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: none !important;
+    color: var(--ink-2);
+    background: transparent !important;
+    box-shadow: none !important;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .tf-settings-nav-shell .tf-settings-nav .tf-settings-nav-icon {
+    width: 17px;
+    height: 17px;
+    color: var(--ink-2);
+  }
+  .tf-settings-nav-shell .tf-settings-nav .tf-settings-nav-label {
+    position: relative;
+    z-index: 1;
+    color: inherit;
+  }
+  .tf-settings-nav-shell .tf-settings-nav button.on {
+    color: var(--brand) !important;
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .tf-settings-nav-shell .tf-settings-nav button.on::before {
+    content: "";
+    position: absolute;
+    inset: 0 2px;
+    background: #ededed;
+    border-radius: 999px;
+    z-index: -1;
+  }
+  .tf-settings-nav-shell .tf-settings-nav button.on .tf-settings-nav-icon,
+  .tf-settings-nav-shell .tf-settings-nav button.on .tf-settings-nav-label {
+    color: var(--brand);
+  }
+  #settings-profile,
+  #settings-business,
+  #settings-billing,
+  #settings-notifications,
+  #settings-account {
+    scroll-margin-top: 58px;
+  }
+  #invoice-print {
+    padding: 20px 16px !important;
+    border-radius: 18px !important;
+  }
+  .tf-invoice-detail .tf-body {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+  .tf-table-compact {
+    width: 100%;
+  }
+  .tf-table-compact td,
+  .tf-table-compact th {
+    padding-left: 0;
+    padding-right: 0;
+  }
+  .tf-mobile-nav-float {
+    position: fixed;
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100% - 32px);
+    max-width: 360px;
+    z-index: 40;
+    pointer-events: none;
+  }
+  .tf-mobile-nav-pill {
+    pointer-events: auto;
+    display: flex;
+    align-items: stretch;
+    height: 62px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.72);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    box-shadow: 0 8px 40px rgba(0, 0, 0, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.85);
+  }
+  .tf-mobile-nav-tab {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    padding: 6px 4px 7px;
+    border: none;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
+    cursor: pointer;
+    border-radius: 999px;
+    transition: color 0.15s ease;
+  }
+  .tf-mobile-nav-tab.on {
+    color: var(--brand);
+  }
+  .tf-mobile-nav-tab.on::before {
+    content: "";
+    position: absolute;
+    inset: 0 2px;
+    background: #ededed;
+    border-radius: 999px;
+    z-index: 0;
+  }
+  .tf-mobile-nav-tab > * {
+    position: relative;
+    z-index: 1;
+  }
+  .tf-mobile-nav-label {
+    font-size: 10px;
+    font-weight: 600;
+    line-height: 12px;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .tf-mobile-menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 45;
+    background: rgba(0, 0, 0, 0.25);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0 16px calc(88px + env(safe-area-inset-bottom));
+  }
+  .tf-mobile-menu-sheet {
+    width: 100%;
+    max-width: 360px;
+    background: var(--card);
+    border-radius: 20px;
+    padding: 16px;
+    box-shadow: 0 16px 48px rgba(0, 0, 0, 0.18);
+  }
+  .tf-main > main {
+    padding-bottom: calc(5.75rem + env(safe-area-inset-bottom)) !important;
+  }
+  .is-android-app .tf-main > main {
+    /* Nav pill (~66px) + float gap (12px) + safe area — no extra slack that invites empty scroll. */
+    padding-bottom: calc(4.875rem + env(safe-area-inset-bottom)) !important;
+  }
+}
+
+/* Portal modals (fixed, above bottom nav) */
+.tf-overlay-portal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+.tf-overlay-portal .tf-modal {
+  max-height: min(90dvh, 720px);
+  display: flex;
+  flex-direction: column;
+}
+.tf-overlay-portal .tf-modal-body {
+  overflow-y: auto;
+  flex: 1;
+  min-height: 0;
+}
+.tf-overlay-portal .tf-modal-body-static {
+  overflow: visible;
+  flex: none;
+}
+
+/* Command palette (desktop) */
+.command-palette-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 12vh 16px 16px;
+  background: rgba(0, 0, 0, 0.28);
+  backdrop-filter: blur(4px);
+}
+.command-palette {
+  width: min(520px, 100%);
+  overflow: hidden;
+  padding: 0;
+}
+.command-palette-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-3);
+}
+.command-palette-input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  background: transparent;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  outline: none;
+  color: var(--ink);
+}
+.command-palette-list {
+  max-height: min(360px, 50vh);
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+}
+.command-palette-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: none;
+  border-radius: 12px;
+  background: transparent;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+}
+.command-palette-empty {
+  padding: 20px 12px;
+  text-align: center;
+  font-size: 13px;
+  color: var(--ink-3);
+}
+
+/* ---------- Log range picker (dropdown) ---------- */
+.log-range-trigger {
+  cursor: pointer;
+  font: inherit;
+  flex-shrink: 0;
+}
+.log-range-menu--portal {
+  position: fixed;
+  z-index: 70;
+  padding: 8px;
+  border-radius: 14px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+  max-height: calc(100vh - 24px);
+  overflow-y: auto;
+}
+.log-range-section {
+  padding: 2px 0;
+}
+.log-range-section-label {
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+  padding: 6px 10px 4px;
+}
+.log-range-divider {
+  height: 1px;
+  background: var(--line);
+  margin: 6px 0;
+}
+.log-range-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  border: none;
+  background: transparent;
+  font-family: inherit;
+}
+.log-range-item:hover {
+  background: var(--inset);
+}
+.log-range-item.active {
+  background: var(--inset);
+  font-weight: 600;
+}
+.log-range-field-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px 10px 10px;
+}
+.log-range-field-label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink);
+}
+.log-range-sub-label {
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink-3);
+}
+.log-range-input-row {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.log-range-date {
+  flex: 1;
+  min-width: 0;
+  min-height: 38px;
+  font-size: 13px;
+  color-scheme: light;
+}
+.log-range-apply {
+  flex-shrink: 0;
+  height: 38px !important;
+  padding: 0 14px !important;
+  font-size: 13px !important;
+}
+input.input[type="date"],
+input.input[type="time"],
+input.input[type="month"],
+input.input[type="datetime-local"] {
+  display: block;
+  width: 100%;
+  color-scheme: light;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+/* Sonner toasts — top, card radius, Foco shadow */
+.tf-toast {
+  border-radius: var(--radius-card) !important;
+  box-shadow:
+    var(--tf-shadow-sm),
+    0 8px 24px rgba(0, 0, 0, 0.08) !important;
+  border: 1px solid var(--line) !important;
+}

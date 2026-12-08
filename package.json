@@ -1,0 +1,37 @@
+{
+  "name": "trakll-community",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Time tracking, invoicing and personal finance. · Registro de tiempo, facturación y finanzas personales.",
+  "packageManager": "pnpm@9.0.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @timeflow/web dev",
+    "dev:api": "pnpm --filter @timeflow/api dev",
+    "dev:all": "bash scripts/dev-local.sh",
+    "desktop:dev": "pnpm --filter @timeflow/desktop dev",
+    "desktop:build": "pnpm --filter @timeflow/desktop build",
+    "build": "pnpm --filter @timeflow/web build",
+    "release": "pnpm build && pnpm --filter @timeflow/api run deploy",
+    "deploy": "pnpm run release",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "test": "pnpm -r test",
+    "check:agent-guards": "node scripts/check-agent-guards.mjs",
+    "format": "prettier --write .",
+    "db:generate": "pnpm --filter @timeflow/api db:generate",
+    "db:migrate:local": "pnpm --filter @timeflow/api db:migrate:local",
+    "db:migrate:remote": "pnpm --filter @timeflow/api db:migrate:remote",
+    "db:seed:local": "pnpm --filter @timeflow/api db:seed:local"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.39.0",
+    "eslint": "^9.39.0",
+    "prettier": "^3.3.0",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.46.0"
+  }
+}

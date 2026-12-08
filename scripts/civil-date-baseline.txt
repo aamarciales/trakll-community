@@ -1,0 +1,17 @@
+# Finance already parses date-only strings with parseISO / new Date("yyyy-MM-dd").
+# Those calls are the same UTC-midnight bug. This file is a ratchet: a count may
+# fall, and a new or larger count fails. Do not raise a number to make a check pass.
+# file kind count
+apps/web/src/features/finance/components/import/CsvImportPreview.tsx parseISO 1
+apps/web/src/features/finance/components/invoices/InvoiceDetailModal.tsx parseISO 1
+apps/web/src/features/finance/components/tithe/ComplianceChart.tsx parseISO 1
+apps/web/src/features/finance/components/tithe/TitheCommitmentTables.tsx parseISO 2
+apps/web/src/features/finance/components/tithe/TithePaymentHistory.tsx parseISO 2
+apps/web/src/features/finance/components/transactions/TransactionsTable.tsx parseISO 1
+apps/web/src/features/finance/components/transactions/TxFormDialog.tsx parseISO 2
+apps/web/src/features/finance/hooks/useDashboard.ts date-only-new-Date 1
+apps/web/src/features/finance/pages/Dashboard.tsx parseISO 1
+apps/web/src/features/finance/pages/Debts.tsx parseISO 1
+apps/web/src/features/finance/pages/Goals.tsx parseISO 2
+apps/web/src/features/finance/pages/Invoices.tsx parseISO 1
+apps/web/src/features/finance/pages/SharedExpenses.tsx parseISO 2

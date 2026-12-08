@@ -1,0 +1,1 @@
+ALTER TABLE `finance_commitment_payments` ADD `amount_original_cents` integer;
