@@ -37,7 +37,7 @@ The optional desktop and Android clients load your own hosted web app. Set the h
 ## Working on Trakll
 
 - The shared rules and repository map are in [AGENTS.md](AGENTS.md).
-- The [data model](docs/02-data-model.md) and [architecture](docs/03-architecture.md) explain how time entries, invoices and account-scoped queries fit together. Monetary amounts are stored as integer cents.
+- The [data model](docs/02-data-model.md) and [architecture](docs/03-architecture.md) explain how time entries, invoices and account-scoped queries fit together. Invoice amounts are stored as integer cents.
 - The [interface guide](docs/UI-GUIDELINES.md) describes the visual conventions. Project conventions are in the [engineering guide](docs/04-conventions.md).
 - Run `pnpm typecheck`, `pnpm lint`, `pnpm test` and `pnpm build` to check a change.
 
@@ -78,6 +78,6 @@ Los clientes opcionales de escritorio y Android abren tu propia instalación web
 ### Trabajar en Trakll
 
 - Las reglas y la estructura del repositorio están en [AGENTS.md](AGENTS.md).
-- El [modelo de datos](docs/02-data-model.md) y la [arquitectura](docs/03-architecture.md) explican cómo se relacionan las horas, las facturas y las consultas de cada cuenta. Los importes se guardan como centavos enteros.
+- El [modelo de datos](docs/02-data-model.md) y la [arquitectura](docs/03-architecture.md) explican cómo se relacionan las horas, las facturas y las consultas de cada cuenta. Los importes de las facturas se guardan como centavos enteros.
 - La [guía de interfaz](docs/UI-GUIDELINES.md) describe las convenciones visuales. La [guía de desarrollo](docs/04-conventions.md) recoge las convenciones del proyecto.
 - Usa `pnpm typecheck`, `pnpm lint`, `pnpm test` y `pnpm build` para comprobar un cambio.
